@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Your assessment results and personalized career recommendations"/>
+<title>Assessment Results - UDCOE</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ 
+<style>
+:root {
+  --primary-orange: #FF8C00;
+  --orange-dark: #E07900;
+  --orange-light: #FFAA00;
+  --dark-bg: #1a1a1a;
+  --card-bg: #242424;
+  --text-light: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --success: #4caf50;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  color: var(--text-light);
+  padding-top: 20px;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* WCAG 2.1: Focus Indicators */
+*:focus {
+  outline: 3px solid #FFD700 !important;
+  outline-offset: 2px !important;
+}
+
+/* WCAG 2.1: Skip Link */
+.skip-to-main {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: white;
+  padding: 8px 16px;
+  z-index: 100;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  font-weight: bold;
+}
+
+.skip-to-main:focus {
+  top: 0;
+}
+
+.content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.breadcrumb-nav {
+  background: rgba(255, 140, 0, 0.08);
+  border: 1px solid rgba(255, 140, 0, 0.3);
+  border-radius: 10px;
+  padding: 15px 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(255, 140, 0, 0.1);
+}
+
+.breadcrumb-nav .breadcrumb-item a {
+  color: var(--primary-orange);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.breadcrumb-nav .breadcrumb-item a:hover {
+  color: var(--orange-light);
+  text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+}
+
+.breadcrumb-nav .breadcrumb-item.active {
+  color: var(--text-secondary);
+}
+
+.assessment-header {
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 100, 0, 0.05));
+  border: 2px solid rgba(255, 140, 0, 0.3);
+  color: var(--text-light);
+  padding: 60px 40px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 15px 40px rgba(255, 140, 0, 0.15);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.assessment-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-orange), var(--orange-dark));
+}
+
+.assessment-header h1 {
+  color: var(--primary-orange);
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);
+  animation: slideInDown 0.6s ease-out;
+}
+
+.assessment-header .lead {
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  animation: slideInUp 0.6s ease-out 0.2s both;
+}
+
+@keyframes slideInDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 140, 0, 0); }
+}
+
+/* CONFETTI/PARTY POPPER ANIMATION */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--primary-orange);
+  pointer-events: none;
+  animation: confettiFall 3s ease-in forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotateZ(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotateZ(720deg);
+    opacity: 0;
+  }
+}
+
+/* DISABILITY CARDS WITH CIRCULAR PROGRESS */
+.disabilities-section {
+  margin-bottom: 50px;
+}
+
+.disabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.disability-card {
+  background: rgba(255, 140, 0, 0.08);
+  border: 2px solid rgba(255, 140, 0, 0.3);
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.1);
+  animation: slideInUp 0.6s ease-out both;
+}
+
+.disability-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(255, 140, 0, 0.25);
+  border-color: rgba(255, 140, 0, 0.6);
+}
+
+.disability-card h5 {
+  color: var(--primary-orange);
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+/* Circular Progress Ring */
+.circular-progress {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+}
+
+.circular-progress svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.circle-background {
+  fill: none;
+  stroke: rgba(255, 140, 0, 0.2);
+  stroke-width: 8;
+}
+
+.circle-progress {
+  fill: none;
+  stroke: url(#gradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-out;
+  animation: strokeAnimation 1.5s ease-out 0.3s both;
+}
+
+@keyframes strokeAnimation {
+  from {
+    stroke-dashoffset: 471;
+  }
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.progress-percentage {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+  display: block;
+  text-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.severity-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.severity-high {
+  background: rgba(244, 67, 54, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(244, 67, 54, 0.4);
+}
+
+.severity-moderate {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffb74d;
+  border: 1px solid rgba(255, 193, 7, 0.4);
+}
+
+.severity-low {
+  background: rgba(76, 175, 80, 0.2);
+  color: #81c784;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+/* FUNCTIONAL CONSIDERATIONS SECTION */
+.considerations-section {
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.08), rgba(255, 100, 0, 0.03));
+  border: 2px solid rgba(255, 140, 0, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  margin: 50px 0;
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.1);
+  animation: slideInUp 0.7s ease-out 0.4s both;
+}
+
+.considerations-section h3 {
+  color: var(--primary-orange);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);
+}
+
+.consideration-category {
+  margin-bottom: 30px;
+}
+
+.consideration-category h4 {
+  color: var(--orange-light);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  padding-left: 15px;
+  border-left: 4px solid var(--primary-orange);
+}
+
+.consideration-category ul {
+  list-style: none;
+  padding-left: 15px;
+}
+
+.consideration-category li {
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.consideration-category li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary-orange);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* CAREER PATH PREVIEW SECTION */
+.career-preview-section {
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.08), rgba(255, 100, 0, 0.03));
+  border: 2px solid rgba(255, 140, 0, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  margin: 50px 0;
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.1);
+  text-align: justify;
+  animation: slideInUp 0.7s ease-out 0.5s both;
+}
+
+.career-preview-section h3 {
+  color: var(--primary-orange);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);
+}
+
+.career-preview-section p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.career-preview-section strong {
+  color: var(--primary-orange);
+  font-weight: 700;
+}
+
+/* CTA BUTTON */
+.cta-button {
+  background: linear-gradient(135deg, var(--primary-orange), var(--orange-dark));
+  color: white;
+  padding: 18px 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-block;
+  animation: slideInUp 0.7s ease-out 0.6s both;
+}
+
+.cta-button:hover {
+  background: linear-gradient(135deg, var(--orange-light), var(--primary-orange));
+  box-shadow: 0 15px 40px rgba(255, 140, 0, 0.6);
+  transform: translateY(-3px);
+}
+
+.cta-button:active {
+  transform: translateY(-1px);
+}
+
+.text-center-cta {
+  display: flex;
+  justify-content: center;
+  margin: 50px 0;
+}
+
+.alert-info {
+  background: rgba(76, 175, 80, 0.1) !important;
+  border: 2px solid rgba(76, 175, 80, 0.3) !important;
+  border-radius: 10px !important;
+  color: var(--text-light) !important;
+  padding: 20px !important;
+}
+
+.alert-warning {
+  background: rgba(255, 193, 7, 0.1) !important;
+  border: 2px solid rgba(255, 193, 7, 0.3) !important;
+  border-radius: 10px !important;
+  color: var(--text-light) !important;
+  padding: 20px !important;
+}
+
+.alert-danger {
+  background: rgba(244, 67, 54, 0.1) !important;
+  border: 2px solid rgba(244, 67, 54, 0.3) !important;
+  border-radius: 10px !important;
+  color: var(--text-light) !important;
+  padding: 20px !important;
+}
+
+.spinner-border {
+  border-color: rgba(255, 140, 0, 0.3) !important;
+  border-right-color: var(--primary-orange) !important;
+}
+
+#loading-message {
+  color: var(--text-secondary);
+}
+</style>
+</head>
+<body>
+<!-- WCAG 2.1: Skip to main content link -->
+<a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+<div class="container content-container">
+  <div class="breadcrumb-nav" role="navigation" aria-label="breadcrumb">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="../index.html#/dashboard" class="text-decoration-none"><i class="🏠 me-1" aria-hidden="true"></i><span>Home</span></a></li>
+        <li class="breadcrumb-item"><a href="assessment.html" class="text-decoration-none">Assessment</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Results</li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main-content" role="main">
+  <div class="assessment-header">
+    <h1 class="mb-3">🎉 Assessment Complete!</h1>
+    <p class="lead">Your personalized career pathway awaits...</p>
+  </div>
+
+  <div id="results-content">
+    <!-- Results will be loaded here -->
+    <div class="text-center my-5" id="loading-message">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading results...</span>
+      </div>
+      <p class="mt-3">Loading your assessment results...</p>
+    </div>
+  </div>
+  
+  <!-- Fallback button (hidden by default, shown if JS fails) -->
+  <div id="fallback-button" style="display: none;" class="text-center my-5">
+    <a href="career-domains.html" class="cta-button" style="text-decoration: none; display: inline-block;">
+      <i class="🛣️ me-2"></i>Explore Career Paths
+    </a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/career-mapper.js"></script>
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// PARTY POPPER / CONFETTI ANIMATION
+// ═══════════════════════════════════════════════════════════════════
+function createConfetti() {
+  const colors = ['#FF8C00', '#FFAA00', '#E07900', '#FF6B6B', '#81c784'];
+  const confettiCount = 100;
+  
+  for (let i = 0; i < confettiCount; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+    confetti.style.animationDuration = (2 + Math.random() * 1) + 's';
+    document.body.appendChild(confetti);
+    
+    // Remove after animation
+    setTimeout(() => confetti.remove(), 3500);
+  }
+}
+
+// Wait for careerMapper to be available
+function waitForCareerMapper(maxAttempts = 50) {
+  return new Promise((resolve, reject) => {
+    let attempts = 0;
+    const checkInterval = setInterval(() => {
+      attempts++;
+      if (window.careerMapper) {
+        clearInterval(checkInterval);
+        resolve();
+      } else if (attempts >= maxAttempts) {
+        clearInterval(checkInterval);
+        reject(new Error('careerMapper failed to load'));
+      }
+    }, 100);
+  });
+}
+
+// Load assessment results from localStorage or URL params
+async function loadAssessmentResults() {
+  // Wait for careerMapper to load first
+  try {
+    await waitForCareerMapper();
+  } catch (error) {
+    console.error('Career mapper not available:', error);
+    document.getElementById('results-content').innerHTML = `
+      <div class="alert alert-danger">
+        <h4>Error Loading Career Mapper</h4>
+        <p>Please refresh the page. If the problem persists, contact support.</p>
+        <button onclick="location.reload()" class="btn btn-primary mt-2">Refresh Page</button>
+      </div>
+    `;
+    return;
+  }
+  
+  // Try to get from localStorage first
+  let results = localStorage.getItem('assessmentResults');
+  
+  if (results) {
+    try {
+      results = JSON.parse(results);
+    } catch (e) {
+      console.error('Error parsing results from localStorage:', e);
+      results = null;
+    }
+  }
+  
+  // If still no results, try URL params
+  if (!results || !results.assessmentResults || results.assessmentResults.length === 0) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const resultsParam = urlParams.get('results');
+    if (resultsParam) {
+      try {
+        results = JSON.parse(decodeURIComponent(resultsParam));
+      } catch (e) {
+        console.error('Error parsing results from URL:', e);
+      }
+    }
+  }
+
+  // Check if we have valid results
+  if (!results || !results.assessmentResults || results.assessmentResults.length === 0) {
+    console.log('No results found. Checking localStorage...');
+    console.log('assessmentResults:', localStorage.getItem('assessmentResults'));
+    console.log('All localStorage keys:', Object.keys(localStorage));
+    
+    // Remove loading message
+    const loadingMsg = document.getElementById('loading-message');
+    if (loadingMsg) loadingMsg.remove();
+    
+    document.getElementById('results-content').innerHTML = `
+      <div class="alert alert-warning">
+        <h4>No Assessment Results Found</h4>
+        <p>Please complete the assessment first.</p>
+        <a href="assessment.html" class="btn btn-primary">Start Assessment</a>
+        <button onclick="console.log('assessmentResults:', localStorage.getItem('assessmentResults')); console.log('All keys:', Object.keys(localStorage));" class="btn btn-outline-secondary mt-2">Debug: Check localStorage</button>
+      </div>
+      <div class="text-center my-5">
+        <p class="text-muted">Or explore career options directly:</p>
+        <a href="career-domains.html" class="cta-button" style="text-decoration: none; display: inline-block;">
+          <i class="🛣️ me-2"></i>Explore Career Paths
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  console.log('Loading results:', results);
+  renderResults(results);
+  
+  // TRIGGER CONFETTI ANIMATION
+  setTimeout(() => {
+    createConfetti();
+  }, 300);
+}
+
+async function renderResults(results) {
+  console.log('Rendering results:', results);
+  const assessmentResults = results.assessmentResults || [];
+  const disabilities = assessmentResults.map(r => ({
+    name: r.name,
+    disabilityKey: r.disabilityKey || r.disKey,
+    severity: r.severity,
+    pct: r.pct || 0
+  }));
+
+  console.log('Processed disabilities:', disabilities);
+
+  // Check if careerMapper is available
+  if (!window.careerMapper) {
+    console.error('careerMapper not loaded!');
+    document.getElementById('results-content').innerHTML = `
+      <div class="alert alert-danger">
+        <h4>Error Loading Career Mapper</h4>
+        <p>Please refresh the page or contact support.</p>
+        <button onclick="location.reload()" class="btn btn-primary mt-2">Refresh Page</button>
+      </div>
+    `;
+    return;
+  }
+
+  // Get functional considerations
+  let considerations = {};
+  let careerPaths = { totalCount: 0, domains: {} };
+  
+  try {
+    if (disabilities.length > 0) {
+      considerations = window.careerMapper.getFunctionalConsiderations(disabilities);
+    }
+    
+    // Get interests from pre-assessment data
+    const preAssessmentStr = localStorage.getItem('preAssessmentData');
+    const preAssessmentData = preAssessmentStr ? JSON.parse(preAssessmentStr) : null;
+    const interests = preAssessmentData ? (preAssessmentData.interests || []) : [];
+    
+    console.log('Interests from pre-assessment:', interests);
+    console.log('Disabilities for career path generation:', disabilities);
+    
+    // Generate career paths with interests (even if no disabilities detected)
+    careerPaths = await window.careerMapper.generateCareerPaths(disabilities, interests);
+    console.log('Generated career paths:', careerPaths);
+    console.log('Domains in career paths:', Object.keys(careerPaths.domains || {}));
+    
+    // Save career paths to localStorage
+    localStorage.setItem('careerPaths', JSON.stringify(careerPaths));
+  } catch (error) {
+    console.error('Error generating career paths:', error);
+    // Continue anyway - show button even if generation failed
+  }
+
+  let html = '';
+  
+  // MAIN CONTAINER WITH TWO COLUMNS
+  html += `<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 50px; align-items: start;">`;
+  
+  // LEFT COLUMN: DETECTED DISABILITIES (SQUARE CARDS)
+  if (disabilities.length > 0) {
+    html += `
+      <div class="disabilities-section">
+        <h3 style="color: var(--primary-orange); font-size: 1.8rem; font-weight: 700; margin-bottom: 25px; text-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);">
+          📋 Detected Disabilities
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+          ${disabilities.map((dis, idx) => `
+            <div class="disability-card" style="animation-delay: ${idx * 0.1}s; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <h5 style="margin-bottom: 20px;">${dis.name}</h5>
+              
+              <div class="circular-progress" style="width: 120px; height: 120px; margin: 0 auto 20px;">
+                <svg viewBox="0 0 160 160">
+                  <defs>
+                    <linearGradient id="gradient${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:var(--primary-orange);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:var(--orange-dark);stop-opacity:1" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="80" cy="80" r="75" class="circle-background"></circle>
+                  <circle cx="80" cy="80" r="75" class="circle-progress" style="stroke-dasharray: 471; stroke-dashoffset: ${471 - (dis.pct / 100) * 471};"></circle>
+                </svg>
+                <div class="progress-text">
+                  <span class="progress-percentage" style="font-size: 1.5rem;">${dis.pct}%</span>
+                  <span class="progress-label">Match</span>
+                </div>
+              </div>
+              
+              <div class="severity-badge severity-${dis.severity.toLowerCase()}">
+                ${dis.severity} Severity
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="alert alert-info text-center">
+        <h4>✅ Assessment Complete</h4>
+        <p class="mb-0">No specific disabilities were detected in your assessment. You can still explore career options based on your interests and abilities!</p>
+      </div>
+    `;
+  }
+
+  // RIGHT COLUMN: FUNCTIONAL CONSIDERATIONS
+  if (Object.keys(considerations).length > 0) {
+    html += `
+      <div style="animation: slideInUp 0.7s ease-out 0.4s both;">
+        <h3 style="color: var(--primary-orange); font-size: 1.8rem; font-weight: 700; margin-bottom: 25px; text-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);">
+          🎯 Combined Functional Considerations
+        </h3>
+        ${Object.entries(considerations).map(([category, items], catIdx) => {
+          if (items.length === 0) return '';
+          return `
+            <div style="background: linear-gradient(135deg, rgba(255, 140, 0, 0.12), rgba(255, 100, 0, 0.06)); 
+                        border: 2px solid rgba(255, 140, 0, 0.4); 
+                        border-radius: 15px; 
+                        padding: 25px; 
+                        margin-bottom: 20px; 
+                        box-shadow: 0 8px 25px rgba(255, 140, 0, 0.15); 
+                        transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+                        animation: slideInUp 0.6s ease-out ${0.5 + catIdx * 0.1}s both;"
+                 onmouseover="this.style.boxShadow='0 15px 40px rgba(255, 140, 0, 0.35)'; this.style.borderColor='rgba(255, 140, 0, 0.7)'; this.style.transform='translateY(-5px)'; this.style.background='linear-gradient(135deg, rgba(255, 140, 0, 0.15), rgba(255, 100, 0, 0.08))';"
+                 onmouseout="this.style.boxShadow='0 8px 25px rgba(255, 140, 0, 0.15)'; this.style.borderColor='rgba(255, 140, 0, 0.4)'; this.style.transform='translateY(0)'; this.style.background='linear-gradient(135deg, rgba(255, 140, 0, 0.12), rgba(255, 100, 0, 0.06))';">
+              <h5 style="color: var(--primary-orange); font-weight: 700; font-size: 1.15rem; margin-bottom: 15px; padding-left: 15px; border-left: 4px solid var(--primary-orange); margin-top: 0; text-shadow: 0 2px 5px rgba(255, 140, 0, 0.2);">
+                ${category.replace(/([A-Z])/g, ' $1').trim()}
+              </h5>
+              <ul style="list-style: none; padding-left: 0; margin: 0;">
+                ${items.map(item => `
+                  <li style="color: var(--text-secondary); margin-bottom: 12px; padding-left: 30px; position: relative; line-height: 1.6; font-size: 0.95rem;">
+                    <span style="position: absolute; left: 0; color: var(--primary-orange); font-weight: bold; font-size: 1.1rem;">✓</span>
+                    ${item}
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+  
+  html += `</div>`;
+
+  // FULL WIDTH CAREER PREVIEW SECTION
+  html += `
+    <div class="career-preview-section">
+      <h3 style="color: var(--primary-orange); font-size: 2rem; font-weight: 700; margin-bottom: 25px; text-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);">
+        🚀 Career Path Preview
+      </h3>
+      ${careerPaths.totalCount > 0 ? `
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.8; margin-bottom: 15px;">
+          We found <strong style="color: var(--primary-orange);">${careerPaths.totalCount} compatible career paths</strong> across <strong style="color: var(--primary-orange);">${Object.keys(careerPaths.domains).length} domains</strong> that align perfectly with your assessment results, functional abilities, and expressed interests.
+        </p>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.8; margin-bottom: 0;">
+          Each career pathway has been carefully selected to provide you with fulfilling opportunities that leverage your unique strengths and accommodate your specific needs. Click the button below to explore detailed career recommendations with comprehensive resources, training programs, and industry-specific guidance tailored to your profile.
+        </p>
+      ` : `
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.8; margin-bottom: 15px;">
+          Explore a comprehensive range of career opportunities based on your interests and preferences. Our platform offers career pathways across multiple domains with resources and guidance to help you find the right fit.
+        </p>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.8; margin-bottom: 0;">
+          Click the button below to browse available career domains and discover career paths that match your goals and aspirations.
+        </p>
+      `}
+    </div>
+  `;
+
+  // CTA BUTTON - FULL WIDTH AT BOTTOM
+  html += `
+    <div class="text-center-cta" style="display: flex; justify-content: center; margin: 50px 0;">
+      <button class="cta-button" onclick="exploreCareerPaths()">
+        <i class="fas fa-arrow-right me-2"></i>Explore Career Paths
+      </button>
+    </div>
+  `;
+  
+  console.log('Generated HTML length:', html.length);
+  
+  // Remove loading message
+  const loadingMsg = document.getElementById('loading-message');
+  if (loadingMsg) loadingMsg.remove();
+  
+  // Update content
+  document.getElementById('results-content').innerHTML = html;
+  console.log('Results content updated');
+  
+  // Hide fallback button since we have content
+  const fallbackBtn = document.getElementById('fallback-button');
+  if (fallbackBtn) fallbackBtn.style.display = 'none';
+
+  // Store results for next page
+  localStorage.setItem('careerPaths', JSON.stringify(careerPaths));
+  localStorage.setItem('assessmentDisabilities', JSON.stringify(disabilities));
+}
+
+async function exploreCareerPaths() {
+  console.log('exploreCareerPaths called');
+  
+  // Ensure career paths are saved to localStorage
+  let careerPathsStr = localStorage.getItem('careerPaths');
+  if (!careerPathsStr) {
+    console.log('No careerPaths in localStorage, regenerating...');
+    // Regenerate if missing
+    const assessmentResultsStr = localStorage.getItem('assessmentResults');
+    if (assessmentResultsStr) {
+      const results = JSON.parse(assessmentResultsStr);
+      const disabilities = results.assessmentResults.map(r => ({
+        name: r.name,
+        disabilityKey: r.disabilityKey || r.disKey,
+        severity: r.severity,
+        pct: r.pct || 0
+      }));
+      const preAssessmentStr = localStorage.getItem('preAssessmentData');
+      const preAssessmentData = preAssessmentStr ? JSON.parse(preAssessmentStr) : null;
+      const interests = preAssessmentData ? (preAssessmentData.interests || []) : [];
+      
+      console.log('Regenerating with:', { disabilities, interests });
+      
+      if (window.careerMapper) {
+        const careerPaths = await window.careerMapper.generateCareerPaths(disabilities, interests);
+        console.log('Regenerated career paths:', careerPaths);
+        localStorage.setItem('careerPaths', JSON.stringify(careerPaths));
+        careerPathsStr = JSON.stringify(careerPaths);
+      }
+    }
+  } else {
+    console.log('Found careerPaths in localStorage');
+    const careerPaths = JSON.parse(careerPathsStr);
+    console.log('Career paths domains:', Object.keys(careerPaths.domains || {}));
+  }
+  
+  // Navigate to career domains page
+  window.location.href = 'career-domains.html';
+}
+
+// Load results on page load
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('Page loaded, starting to load results...');
+  loadAssessmentResults().catch(error => {
+    console.error('Error loading assessment results:', error);
+    document.getElementById('results-content').innerHTML = `
+      <div class="alert alert-danger">
+        <h4>Error Loading Results</h4>
+        <p>${error.message}</p>
+        <button onclick="location.reload()" class="btn btn-primary mt-2">Refresh Page</button>
+        <a href="assessment.html" class="btn btn-outline-secondary mt-2">Retake Assessment</a>
+      </div>
+    `;
+  });
+});
+</script>
+
+  </main>
+
+  <footer class="mt-5 py-4" style="border-top: 1px solid var(--primary-orange); text-align: center; color: var(--text-secondary);">
+    <p class="mb-0">Universal Disability Career & Opportunity Engine (UDCOE)</p>
+    <p class="mb-0">© 2026 An initiative under the Rights of Persons with Disabilities Act, 2016</p>
+  </footer>
+</div>
+</body>
+</html>
+</body>
+</html>
