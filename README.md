@@ -1,12 +1,12 @@
-# Inclusive Career Discovery Platform
+﻿# Inclusive Career Discovery Platform
 
-An accessibility-first, WCAG 2.1–aligned web application designed to help differently-abled individuals assess functional strengths, explore compatible career domains, and access training and government support resources.
+An accessibility-first, WCAG 2.1â€“aligned web application designed to help differently-abled individuals assess functional strengths, explore compatible career domains, and access training and government support resources.
 
 ---
 
 ## Problem Statement
 
-Conventional career guidance and job platforms assume uniform sensory, motor, and cognitive interaction—leaving differently-abled job seekers without structured guidance tailored to their actual functional profile and workplace accommodations.
+Conventional career guidance and job platforms assume uniform sensory, motor, and cognitive interactionâ€”leaving differently-abled job seekers without structured guidance tailored to their actual functional profile and workplace accommodations.
 
 ## Target Users
 
@@ -22,9 +22,9 @@ Conventional career guidance and job platforms assume uniform sensory, motor, an
 
 ## Architecture & Repository Layout
 
-- `index.html` & `src/` — Modular HTML/CSS/JS SPA (`Home`, `Assessment`, `Results`, `CareerPath`, `Dashboard`, `Resources`, `SuccessStories`, `Accessibility`) + Firebase services (`authService.js`, `dbService.js`).
-- `assessment/` — Standalone multi-page assessment & domain-mapper flow (`assessment.html`, `career-domains.html`, `career-paths.html`, `js/career-mapper.js`).
-- `docs/` / root guides — WCAG 2.1 compliance documentation and Firebase setup instructions.
+- `index.html` & `src/` â€” Modular HTML/CSS/JS SPA (`Home`, `Assessment`, `Results`, `CareerPath`, `Dashboard`, `Resources`, `SuccessStories`, `Accessibility`) + Firebase services (`authService.js`, `dbService.js`).
+- `assessment/` â€” Standalone multi-page assessment & domain-mapper flow (`assessment.html`, `career-domains.html`, `career-paths.html`, `js/career-mapper.js`).
+- `docs/` / root guides â€” WCAG 2.1 compliance documentation and Firebase setup instructions.
 
 ## Local Setup
 
@@ -41,3 +41,10 @@ Configure Firebase credentials in `src/config/firebase.js` (see `FIREBASE_SETUP.
 - **Rule-Based V1 Scoring:** Current assessment recommendations use deterministic rule-based domain scoring (`src/utils/scoring.js`) rather than an ML model.
 - **Frontend Consolidation:** Unifying the root `src/` SPA and `assessment/` static module into a single cohesive navigation flow and removing legacy `.BACKUP` files (cleaned on `docs/portfolio-polish`) is the next engineering milestone.
 - **Automated Accessibility CI:** Integrate `axe-core` / Lighthouse CI checks on every pull request.
+
+
+## My Role & Product Management Contributions (@YSawant772005)
+
+- **Role:** Product Designer & Accessibility Lead (User Empathy -> Inclusive Scoring -> WCAG 2.1 UX)
+- **Pragmatic AI Restraint:** Chose transparent, deterministic 9-domain functional scoring (ision, hearing, mobility, handUse, learning, communication, ehavior, selfCare, dailyActivities) over black-box generative AI for career recommendations, reserving MediaPipe 21-hand-landmark vision strictly for optional YES / NO / IDLE gesture accessibility.
+- **Accessibility Standards:** Driven by WCAG 2.1 contrast, keyboard navigation, and documented visual accessibility audits (WCAG_2.1_COMPLIANCE_SUMMARY.md).
