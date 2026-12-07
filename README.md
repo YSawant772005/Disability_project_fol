@@ -43,8 +43,8 @@ Configure Firebase credentials in `src/config/firebase.js` (see `FIREBASE_SETUP.
 - **Automated Accessibility CI:** Integrate `axe-core` / Lighthouse CI checks on every pull request.
 
 
-## My Role & Product Management Contributions (@YSawant772005)
+## My Role & Product Decisions (@YSawant772005)
 
-- **Role:** Product Designer & Accessibility Lead (User Empathy -> Inclusive Scoring -> WCAG 2.1 UX)
-- **Pragmatic AI Restraint:** Chose transparent, deterministic 9-domain functional scoring (ision, hearing, mobility, handUse, learning, communication, ehavior, selfCare, dailyActivities) over black-box generative AI for career recommendations, reserving MediaPipe 21-hand-landmark vision strictly for optional YES / NO / IDLE gesture accessibility.
-- **Accessibility Standards:** Driven by WCAG 2.1 contrast, keyboard navigation, and documented visual accessibility audits (WCAG_2.1_COMPLIANCE_SUMMARY.md).
+- **What I Owned:** Accessibility research, scoring rules, UI cleanup, and Firebase setup.
+- **Using AI Only Where It Helps:** Instead of forcing unpredictable generative AI to score career advice, I used clear rule-based scoring across 9 functional areas (vision, hearing, mobility, hand use, learning, communication, etc.) and tested camera hand-gestures (`YES / NO / IDLE`) only to help motor accessibility.
+- **Accessible Design:** Focused on high-contrast dark mode, keyboard navigation, and WCAG 2.1 checklists.
